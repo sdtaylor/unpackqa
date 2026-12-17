@@ -18,7 +18,7 @@ jobs:
       matrix:
         python-version: ['3.11', '3.12','3.13','3.14','3.15']
         # testing multiple numpy versions since it's core to unpackqa
-        numpy: ['2.4.0','2.5.0']
+        numpy: ['2.3.0','2.4.0']
 
     
     name: Py ${{ matrix.python-version }}, np ${{ matrix.numpy }}
