@@ -16,7 +16,8 @@ sensor_files = dict(Landsat = 'product_files/Landsat.yaml',
 product_list_by_sensor = {}
 for sensor, sensor_file in sensor_files.items():
     # Using importlib.resources to handle package file access
-    with resources.path('unpackqa', sensor_file) as package_path:
+    pkg_resource = resources.files("unpackqa").joinpath(sensor_file)
+    with resources.as_file(pkg_resource) as package_path:
         product_list_by_sensor[sensor] = load_yaml(package_path)
 
 all_products = {}
